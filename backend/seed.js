@@ -1,3 +1,8 @@
+const dns = require('dns');
+// Set custom DNS servers to bypass Windows DNS SRV lookup issues
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
+require('dotenv').config();
 const mongoose = require('mongoose');
 const Book = require('./models/Book');
 const Member = require('./models/Member');
@@ -7,9 +12,9 @@ const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/library_ma
 
 async function seedDatabase() {
   try {
-    console.log('Connecting to MongoDB...');
+    console.log('Connecting to MongoDB Atlas URI...');
     await mongoose.connect(MONGO_URI);
-    console.log('Connected to MongoDB successfully!');
+    console.log('Connected to MongoDB Atlas successfully!');
 
     // Clear existing data
     await Book.deleteMany({});
@@ -71,7 +76,7 @@ async function seedDatabase() {
     ]);
     console.log(`Inserted ${borrowings.length} borrowing record into 'borrowings' collection.`);
 
-    console.log('\n✅ MongoDB database library_management_db is fully populated!');
+    console.log('\n✅ MongoDB Atlas database library_management_db is fully populated!');
   } catch (error) {
     console.error('Error seeding MongoDB database:', error.message);
   } finally {
