@@ -1,38 +1,41 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Library, BookOpen, Clock } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 
 /**
- * Task 2 - Navigation Component using React Router links
+ * Task 2 - Navigation Bar Component
  */
 const Navbar = () => {
   return (
-    <nav className="navbar">
+    <header className="navbar">
       <div className="nav-container">
         <NavLink to="/" className="nav-brand">
-          <Library color="#60a5fa" size={24} />
-          <span>LibManage</span>
+          <BookOpen size={20} color="#2563eb" />
+          <span>Library Management System</span>
+          <span className="nav-brand-tag">Set B</span>
         </NavLink>
 
-        <ul className="nav-links">
-          <li>
-            <NavLink to="/" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-              Home
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/books" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-              Books Catalog
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/borrow" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-              Borrow Form
-            </NavLink>
-          </li>
-        </ul>
+        <nav>
+          <ul className="nav-links">
+            <li>
+              <NavLink to="/" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+                Home
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/books" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+                Books Catalog
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/borrow" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+                Borrow Book
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 };
 

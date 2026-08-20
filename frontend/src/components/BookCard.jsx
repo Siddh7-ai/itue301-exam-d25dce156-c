@@ -1,9 +1,9 @@
 import React from 'react';
-import { BookOpen, CheckCircle, XCircle } from 'lucide-react';
+import { CheckCircle2, XCircle } from 'lucide-react';
 
 /**
  * Task 1 - Reusable BookCard Component
- * Props required: title, author, category, available
+ * Accepts props: title, author, category, available
  */
 const BookCard = ({ title, author, category, available }) => {
   return (
@@ -11,18 +11,18 @@ const BookCard = ({ title, author, category, available }) => {
       <div>
         <div className="book-category">{category || 'General'}</div>
         <h3 className="book-title">{title}</h3>
-        <p className="book-author">by {author}</p>
+        <p className="book-author">Author: {author}</p>
       </div>
 
       <div>
-        {/* Task 1 Requirement: Different visual appearance based on availability boolean */}
+        {/* Task 1 Requirement: Visual badge based on available status boolean */}
         {available ? (
           <span className="badge badge-available">
-            <CheckCircle size={14} /> Available
+            <CheckCircle2 size={13} /> Available
           </span>
         ) : (
           <span className="badge badge-unavailable">
-            <XCircle size={14} /> Not Available
+            <XCircle size={13} /> Not Available
           </span>
         )}
       </div>

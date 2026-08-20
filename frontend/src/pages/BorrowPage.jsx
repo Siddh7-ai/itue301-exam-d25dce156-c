@@ -1,17 +1,16 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2 } from 'lucide-react';
+import { Send } from 'lucide-react';
 
 /**
- * Task 2 - React Controlled Form and State Management
+ * Task 2 - React Routing and State Management (Borrowing Form)
  */
 const BorrowPage = () => {
-  // Task 2 Requirement: Form controlled state values managed using useState
+  // Controlled form state variables
   const [memberName, setMemberName] = useState('');
   const [selectedBook, setSelectedBook] = useState('');
   const [borrowDate, setBorrowDate] = useState('');
   const [returnDate, setReturnDate] = useState('');
 
-  // Submission feedback states
   const [submitStatus, setSubmitStatus] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -38,8 +37,7 @@ const BorrowPage = () => {
       const result = await response.json();
 
       if (response.ok && result.success) {
-        setSubmitStatus({ type: 'success', message: 'Borrowing record successfully submitted!' });
-        // Reset form
+        setSubmitStatus({ type: 'success', message: 'Borrowing record successfully saved!' });
         setMemberName('');
         setSelectedBook('');
         setBorrowDate('');
@@ -56,29 +54,29 @@ const BorrowPage = () => {
 
   return (
     <div>
-      <h1 className="page-title">Book Borrowing Form</h1>
-      <p className="page-subtitle">Submit library member borrowing requests using controlled React components.</p>
+      <h1 className="page-title">Library Borrowing Form</h1>
+      <p className="page-subtitle">Submit borrowing requests using React controlled component inputs (Task 2).</p>
 
       <div className="form-card">
         {submitStatus && (
           <div 
             className="state-box" 
             style={{ 
-              marginBottom: '1.5rem', 
-              padding: '1rem',
-              borderColor: submitStatus.type === 'success' ? '#10b981' : '#ef4444' 
+              marginBottom: '1.25rem', 
+              padding: '0.85rem',
+              backgroundColor: submitStatus.type === 'success' ? '#dcfce7' : '#fee2e2',
+              borderColor: submitStatus.type === 'success' ? '#bbf7d0' : '#fecaca' 
             }}
           >
             {submitStatus.type === 'success' ? (
-              <p className="loading-text" style={{ color: '#10b981' }}>✓ {submitStatus.message}</p>
+              <p className="loading-text" style={{ color: '#166534' }}>✓ {submitStatus.message}</p>
             ) : (
-              <p className="error-text">❌ {submitStatus.message}</p>
+              <p className="error-text" style={{ color: '#991b1b' }}>❌ {submitStatus.message}</p>
             )}
           </div>
         )}
 
         <form onSubmit={handleSubmit}>
-          {/* Input 1: Member Name */}
           <div className="form-group">
             <label htmlFor="memberName">Member Name *</label>
             <input
@@ -92,9 +90,8 @@ const BorrowPage = () => {
             />
           </div>
 
-          {/* Input 2: Book Title */}
           <div className="form-group">
-            <label htmlFor="bookTitle">Book Title *</label>
+            <label htmlFor="bookTitle">Select Book *</label>
             <select
               id="bookTitle"
               className="form-select"
@@ -102,15 +99,14 @@ const BorrowPage = () => {
               onChange={(e) => setSelectedBook(e.target.value)}
               required
             >
-              <option value="">-- Select a Book --</option>
+              <option value="">-- Select a book from list --</option>
               <option value="Clean Code: A Handbook of Agile Software Craftsmanship">Clean Code: A Handbook of Agile Software Craftsmanship</option>
               <option value="Design Patterns: Elements of Reusable Object-Oriented Software">Design Patterns: Elements of Reusable Object-Oriented Software</option>
-              <option value="The Pragmatic Programmer: Your Journey To Mastery">The Pragmatic Programmer: Your Journey To Mastery</option>
+              <option value="The Pragmatic Programmer">The Pragmatic Programmer</option>
               <option value="JavaScript: The Good Parts">JavaScript: The Good Parts</option>
             </select>
           </div>
 
-          {/* Input 3: Borrow Date */}
           <div className="form-group">
             <label htmlFor="borrowDate">Borrow Date *</label>
             <input
@@ -123,7 +119,6 @@ const BorrowPage = () => {
             />
           </div>
 
-          {/* Input 4: Return Date */}
           <div className="form-group">
             <label htmlFor="returnDate">Return Date *</label>
             <input
@@ -138,27 +133,19 @@ const BorrowPage = () => {
 
           {/* Task 2 Requirement: Display live preview of state changes */}
           <div className="live-preview-box">
-            <h4 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#60a5fa', marginBottom: '0.5rem' }}>
-              ⚡ Live State Preview (useState)
-            </h4>
-            <p style={{ fontSize: '0.9rem', color: '#cbd5e1' }}>
-              <strong>Member:</strong> {memberName || '—'}
-            </p>
-            <p style={{ fontSize: '0.9rem', color: '#cbd5e1' }}>
-              <strong>Selected Book:</strong> {selectedBook || '—'}
-            </p>
-            <p style={{ fontSize: '0.9rem', color: '#cbd5e1' }}>
-              <strong>Borrow Window:</strong> {borrowDate ? `${borrowDate} to ${returnDate || '...'}` : '—'}
-            </p>
+            <h4>Form State Live Preview (useState)</h4>
+            <p><strong>Member Name:</strong> {memberName || '—'}</p>
+            <p><strong>Selected Book:</strong> {selectedBook || '—'}</p>
+            <p><strong>Borrowing Duration:</strong> {borrowDate ? `${borrowDate} to ${returnDate || '...'}` : '—'}</p>
           </div>
 
           <button 
             type="submit" 
             className="btn-primary" 
-            style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+            style={{ marginTop: '1.35rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
             disabled={isSubmitting}
           >
-            <Send size={18} /> {isSubmitting ? 'Submitting Record...' : 'Submit Borrowing Record'}
+            <Send size={16} /> {isSubmitting ? 'Submitting...' : 'Submit Borrowing Form'}
           </button>
         </form>
       </div>

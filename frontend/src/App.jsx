@@ -21,7 +21,7 @@ function App() {
           </Routes>
         </main>
         <footer className="footer">
-          <p>© 2026 Library Book Management System | ITUE301 Open-Book Practical Examination (Set B)</p>
+          <p>© 2026 Library Book Management System | ITUE301 Set B</p>
         </footer>
       </div>
     </Router>
