@@ -1,0 +1,106 @@
+.appointments-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.appointments-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.appointments-header h1 {
+  margin: 0.35rem 0 0.25rem;
+  font-size: 1.7rem;
+  color: var(--navy-800);
+  letter-spacing: -0.02em;
+}
+
+.appointments-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.appointments-count {
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+.filters-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 190px;
+  flex: 1 1 200px;
+  max-width: 260px;
+}
+
+.filter-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy-800);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.filter-group select {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-white);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.filter-group select:focus {
+  outline: 2px solid rgba(13, 148, 136, 0.25);
+  border-color: var(--teal-600);
+}
+
+.appointments-state-box {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.appointments-list {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .filters-bar {
+    padding: 0.9rem 1rem;
+  }
+
+  .filter-group {
+    max-width: none;
+  }
+}
